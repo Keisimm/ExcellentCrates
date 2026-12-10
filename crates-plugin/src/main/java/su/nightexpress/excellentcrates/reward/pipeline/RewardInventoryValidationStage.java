@@ -32,7 +32,7 @@ import su.nightexpress.excellentcrates.api.reward.dispatcher.RewardMessageDispat
 import su.nightexpress.excellentcrates.api.reward.items.RewardItemsComponent;
 import su.nightexpress.excellentcrates.reward.lang.RewardsLang;
 import su.nightexpress.excellentcrates.util.InventoryUtils;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 
 @NullMarked
 public class RewardInventoryValidationStage implements PipelineStage {
@@ -64,7 +64,7 @@ public class RewardInventoryValidationStage implements PipelineStage {
             if (component == null || component.isEmpty()) continue;
 
             for (AdaptedItem provider : component.getItems()) {
-                ItemStack is = provider.getItemStack();
+                ItemStack is = provider.createItem();
                 if (is != null && !is.getType().isAir()) {
                     items.add(is.clone());
                 }

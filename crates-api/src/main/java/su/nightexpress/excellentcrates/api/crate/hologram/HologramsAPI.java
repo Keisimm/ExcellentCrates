@@ -7,13 +7,9 @@ import su.nightexpress.excellentcrates.api.crate.Crate;
 @NullMarked
 public interface HologramsAPI {
 
-    void registerProvider(HologramProvider provider);
+    void createHologram(Crate crate);
 
-    void removeAll();
+    void destroyHologram(Crate crate);
 
-    void removeAll(Crate crate);
-
-    void updateHolograms();
-
-    void update(Crate crate);
+    void rebuildHologram(Crate crate);
 }

@@ -6,13 +6,13 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.keys.balance.UnifiedRedeemService;
 import su.nightexpress.excellentcrates.keys.permission.KeyPerms;
 
 @NullMarked
-public class KeyAutoRedeemController extends BaseController {
+public class KeyAutoRedeemController extends BaseEventController {
 
     private final UnifiedRedeemService redeemService;
 

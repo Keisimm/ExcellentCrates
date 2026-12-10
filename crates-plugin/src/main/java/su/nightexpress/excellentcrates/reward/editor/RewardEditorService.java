@@ -9,9 +9,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.id.IdentifiableRegistry;
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.component.RewardComponentKeys;
@@ -25,7 +25,7 @@ import su.nightexpress.excellentcrates.reward.editor.context.RewardCreationConte
 import su.nightexpress.excellentcrates.reward.editor.lang.RewardEditorLang;
 import su.nightexpress.excellentcrates.reward.lang.RewardsLang;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 
@@ -165,7 +165,7 @@ public class RewardEditorService {
 
             RewardPreview preview = reward.getPreview();
             preview.setIcon(item);
-            preview.setInheritFromIcon(!ItemHelper.isBukkitOnly(itemStack));
+            preview.setInheritFromIcon(!ItemHelper.isNativeOnly(itemStack));
 
             return ActionResult.ok();
         });

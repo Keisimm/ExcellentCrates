@@ -4,10 +4,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.FeedbackHandler;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.FeedbackHandler;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.key.editor.KeyEditorHook;
 import su.nightexpress.excellentcrates.keys.item.editor.KeyItemEditorService;
 import su.nightexpress.excellentcrates.keys.item.editor.ui.context.KeyItemDialogContext;
@@ -46,7 +46,7 @@ public class KeyItemEditorUIController implements FeedbackHandler {
         Identifier keyId = currentContext.keyId();
         KeyEditorHook hook = currentContext.hook();
 
-        if (!ItemHelper.isBukkitOnly(selectedItem) || selectedItem.hasItemMeta()) {
+        if (!ItemHelper.isNativeOnly(selectedItem) || selectedItem.hasItemMeta()) {
             KeyItemDialogContext dialogContext = new KeyItemDialogContext(keyId, hook, selectedItem);
             this.handleFeedback(player, this.uiService.showItemIconDialog(player, dialogContext, refreshUI));
         }
