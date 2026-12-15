@@ -5,6 +5,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.crate.Crate;
+import su.nightexpress.excellentcrates.api.crate.batch.BatchPipelineComponent;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineChain;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineStage;
 import su.nightexpress.excellentcrates.api.crate.pipeline.component.CrateSourcePipelineComponent;
@@ -24,16 +25,27 @@ public class CrateItemPreRollStage implements PipelineStage {
 
     @Override
     public void intercept(Player player, Crate crate, PipelineContext context, PipelineChain chain) {
-        CrateSourcePipelineComponent source = context.getComponentOrNull(PipelineComponentKeys.CRATE_SOURCE);
-        if (source != null) {
-            ItemStack itemStack = source.getItemStack();
-            if (itemStack != null) {
-                int count = Players.countItem(player, inv -> this.itemService.isCrateItem(inv, crate));
-                context.getComponent(PipelineComponentKeys.BATCH).ifPresent(batchComponent -> {
-                    batchComponent.limitMaxAllowed(count);
-                });
-            }
+        BatchPipelineComponent batch = context.getComponentOrNull(PipelineComponentKeys.BATCH);
+        if (batch == null) {
+            chain.proceed(player, context);
+            return;
         }
+
+        CrateSourcePipelineComponent source = context.getComponentOrNull(PipelineComponentKeys.CRATE_SOURCE);
+        if (source == null) {
+            chain.proceed(player, context);
+            return;
+        }
+
+        ItemStack itemStack = source.getItemStack();
+        if (itemStack == null) {
+            chain.proceed(player, context);
+            return;
+        }
+
+        int countItems = Players.countItem(player, inv -> this.itemService.isCrateItem(inv, crate));
+        batch.limitMaxAllowed(countItems);
+
         chain.proceed(player, context);
     }
 }

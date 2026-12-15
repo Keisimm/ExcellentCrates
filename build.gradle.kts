@@ -5,7 +5,7 @@ plugins {
 
 allprojects {
     group = "su.nightexpress.excellentcrates"
-    version = "7.3.1-KARVEN_1"
+    version = "7.4.0-KARVEN_1"
 
     repositories {
         mavenLocal()
@@ -34,8 +34,8 @@ subprojects {
     }
 
     dependencies {
-        compileOnly("su.nightexpress.nightcore:main:2.17.1")
-        compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
+        compileOnly("su.nightexpress.nightcore:main:2.17.2")
+        compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     }
 
     if (publishedModules.contains(project.name)) {

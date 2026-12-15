@@ -7,7 +7,7 @@ import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.component.DatabaseClient;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine0.bootstrap.EngineServices;
+import su.nightexpress.engine.bootstrap.EngineServices;
 import su.nightexpress.engine1.backend.BuiltBackend;
 import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
@@ -79,7 +79,7 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
         InteractionBootstrapContext interactionContext = new InteractionBootstrapContext(plugin);
 
         CrateItemBootstrapContext itemContext = new CrateItemBootstrapContext(
-            plugin, coreUI, dispatcher, services.require(EngineServices.USER_DATA), crates, interactionContext.interactionService
+            plugin, coreUI, dispatcher, services.require(EngineServices.USER_SERVICE), crates, interactionContext.interactionService
         );
 
         CrateEditorBootstapContext editorContext = new CrateEditorBootstapContext(
@@ -134,15 +134,15 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
         );
 
         pipelineContext.api.registerStage(
-            PipelinePhase.PRE_ROLL,
-            PipelineStageOrder.PRE_ROLL_ITEM_SELECTION,
-            itemContext.getPreRollStage()
-        );
-
-        pipelineContext.api.registerStage(
             PipelinePhase.PRE_PROCESS,
             PipelineStageOrder.PRE_PROCESS_CRATE_QUOTA,
             quotaContext.getApplyPipelineStage()
+        );
+
+        pipelineContext.api.registerStage(
+            PipelinePhase.PRE_ROLL,
+            PipelineStageOrder.PRE_ROLL_ITEM_LIMIT,
+            itemContext.getPreRollStage()
         );
 
         pipelineContext.api.registerStage(
@@ -282,7 +282,7 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
             editorContext.extensions.register(cooldownContext.getEditorExtension());
             dataContext.extensions.register(cooldownContext.getDataExtension());
             quotaContext.quotaProcessors.register(cooldownContext.getQuotaProcessor());
-            cratePlaceholders.registerPlaceholder(cooldownContext.getCratePlaceholder());
+            cratePlaceholders.registerCratePlaceholder(cooldownContext.getCratePlaceholder());
 
             apiBuilder.cooldowns(cooldownContext.api);
         }

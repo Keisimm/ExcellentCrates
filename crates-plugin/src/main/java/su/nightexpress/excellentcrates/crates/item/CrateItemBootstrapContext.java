@@ -52,11 +52,12 @@ public class CrateItemBootstrapContext extends NamedBootstrapContext {
     public final CrateItemService itemService;
     public final CrateItemAPI     api;
 
-    private final CrateEditorExtension     editorExtension;
+    private final CrateEditorExtension editorExtension;
     private final CrateItemPreRollStage    preRollStage;
     private final CrateItemValidationStage validationStage;
     private final CrateItemTakeStage       takeStage;
-    private final List<CrateCommand>       commands;
+
+    private final List<CrateCommand> commands;
 
     @Nullable
     private CratePackageService packageService;
@@ -96,7 +97,7 @@ public class CrateItemBootstrapContext extends NamedBootstrapContext {
 
         this.editorExtension = editorContext.extension;
 
-        this.preRollStage = new su.nightexpress.excellentcrates.crates.item.pipeline.CrateItemPreRollStage(itemService);
+        this.preRollStage = new CrateItemPreRollStage(itemService);
         this.validationStage = new CrateItemValidationStage(itemService, dispatcher);
         this.takeStage = new CrateItemTakeStage(itemService, dispatcher);
 
@@ -118,7 +119,7 @@ public class CrateItemBootstrapContext extends NamedBootstrapContext {
         return this.editorExtension;
     }
 
-    public su.nightexpress.excellentcrates.crates.item.pipeline.CrateItemPreRollStage getPreRollStage() {
+    public CrateItemPreRollStage getPreRollStage() {
         return this.preRollStage;
     }
 
