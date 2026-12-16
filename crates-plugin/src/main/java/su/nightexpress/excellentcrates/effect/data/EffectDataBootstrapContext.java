@@ -43,14 +43,16 @@ public class EffectDataBootstrapContext extends NamedBootstrapContext {
 
     public EffectDataBootstrapContext(ServiceRegistry services, CratesCodecsRegistrar codecs,
                                       ParticleSystem particles) {
+        this(services, codecs, particles.parser(), particles.codec());
+    }
+
+    public EffectDataBootstrapContext(ServiceRegistry services, CratesCodecsRegistrar codecs,
+                                      ParticleParser particleParser, ConfigCodec<ParticleSpec> particleCodec) {
         super(ID, NAME);
         this.effectRegistry = new DefaultEffectRegistry();
 
         PluginPaths paths = services.require(EngineServices.PATHS);
         Path effectDir = paths.objectDir(DIR_EFFECTS);
-
-        ParticleParser particleParser = particles.parser();
-        ConfigCodec<ParticleSpec> particleCodec = particles.codec();
 
         EffectRegistrationContext regContext = new DefaultEffectRegistrationContext(particleParser, particleCodec);
 

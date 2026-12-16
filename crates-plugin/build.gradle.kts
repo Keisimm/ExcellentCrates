@@ -37,6 +37,7 @@ tasks {
         // Replicates maven <filtering>true</filtering> for plugin.yml
         // Replaces ${version} with the project version.
         val currentVersion = project.version.toString()
+        inputs.property("version", currentVersion)
 
         filesMatching("*plugin.yml") {
             expand(mapOf("version" to currentVersion))

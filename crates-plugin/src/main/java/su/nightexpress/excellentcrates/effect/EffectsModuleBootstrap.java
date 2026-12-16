@@ -3,7 +3,11 @@ package su.nightexpress.excellentcrates.effect;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.EngineServices;
+import su.nightexpress.engine.bukkit.particle.ParticleParser;
+import su.nightexpress.engine.bukkit.particle.ParticleSpawner;
+import su.nightexpress.engine.bukkit.particle.ParticleSpec;
 import su.nightexpress.engine.bukkit.particle.ParticleSystem;
+import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.locale.LocaleConsumer;
@@ -24,13 +28,24 @@ import su.nightexpress.excellentcrates.effect.model.EffectModelBootstrapContext;
 @NullMarked
 public class EffectsModuleBootstrap extends BaseModuleBootstrap {
 
-    private final CratesCodecsRegistrar codecs;
-    private final ParticleSystem        particles;
+    private final CratesCodecsRegistrar     codecs;
+    private final ParticleParser            parser;
+    private final ParticleSpawner           spawner;
+    private final ConfigCodec<ParticleSpec> particleCodec;
 
     public EffectsModuleBootstrap(CratesCodecsRegistrar codecs, ParticleSystem particles) {
+        this(codecs, particles.parser(), particles.spawner(), particles.codec());
+    }
+
+    public EffectsModuleBootstrap(CratesCodecsRegistrar codecs,
+                                  ParticleParser parser,
+                                  ParticleSpawner spawner,
+                                  ConfigCodec<ParticleSpec> particleCodec) {
         super();
         this.codecs = codecs;
-        this.particles = particles;
+        this.parser = parser;
+        this.spawner = spawner;
+        this.particleCodec = particleCodec;
     }
 
     @Override
@@ -43,16 +58,18 @@ public class EffectsModuleBootstrap extends BaseModuleBootstrap {
         localeConsumer.consume(EffectLocale.ROOT);
         plugin.injectLang(EffectsLang.class);
 
-        EffectDataBootstrapContext dataContext = new EffectDataBootstrapContext(services, this.codecs, this.particles);
+        EffectDataBootstrapContext dataContext = new EffectDataBootstrapContext(
+            services, this.codecs, this.parser, this.particleCodec
+        );
 
         EffectComponentBootstrapContext componentContext = new EffectComponentBootstrapContext(
             plugin, coreUI, dispatcher, dataContext.effectRegistry, this.codecs.effect()
         );
 
-        EffectModelBootstrapContext modelContext = new EffectModelBootstrapContext(coreUI, this.particles.parser());
+        EffectModelBootstrapContext modelContext = new EffectModelBootstrapContext(coreUI, this.parser);
 
         EffectInstanceBootstrapContext instanceContext = new EffectInstanceBootstrapContext(
-            plugin, this.particles.spawner()
+            plugin, this.spawner
         );
 
         DefaultEffectModels.registerDefaults(dataContext.effectRegistrar, coreUI);
