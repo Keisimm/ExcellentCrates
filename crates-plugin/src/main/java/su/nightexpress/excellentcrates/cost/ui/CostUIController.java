@@ -140,7 +140,7 @@ public class CostUIController implements CostSelectionHandler, CrateFeedbackHand
             .map(CostType::id)
             .toList();
 
-        return this.handleFeedback(player, this.uiService.openCategoriesMenu(player,
+        return this.handleFeedbackBase(player, crate, this.uiService.openCategoriesMenu(player,
             new CostCategoriesMenuContext(
                 crateId, typeIds, close, callback::cancel, selectedTypeId -> {
                     CostType<?> selectedType = this.types.get(selectedTypeId);
@@ -185,7 +185,7 @@ public class CostUIController implements CostSelectionHandler, CrateFeedbackHand
 
         AtomicBoolean isChosen = new AtomicBoolean(false);
 
-        return this.handleFeedback(player, this.uiService.openOptionsMenu(player, new CostOptionsMenuContext(
+        return this.handleFeedbackBase(player, crate, this.uiService.openOptionsMenu(player, new CostOptionsMenuContext(
             crateId, selectedTypeId, optionIds, isChosen, backwardNavigator, callback::cancel, selectedOptionId -> {
                 if (!isChosen.compareAndSet(false, true)) {
                     return;
@@ -195,7 +195,7 @@ public class CostUIController implements CostSelectionHandler, CrateFeedbackHand
                 ActionResult affordance = this.costService.checkAffordance(player, crate, selectedType,
                     selectedOptionId, 1);
                 if (!affordance.success()) {
-                    this.handleFeedback(player, affordance);
+                    this.handleFeedbackBase(player, crate, affordance);
                     callback.cancel();
                     return;
                 }
